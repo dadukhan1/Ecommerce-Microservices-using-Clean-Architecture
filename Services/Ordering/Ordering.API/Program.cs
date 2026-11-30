@@ -1,11 +1,14 @@
 using EventBus.Messages.Common;
+using Common.Logging;
 using MassTransit;
 using Ordering.API.Extensions;
 using Ordering.Application.Dispatchers;
 using Ordering.Application.EventBusConsumer;
 using Ordering.Infrastructure.Data;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 // Add services to the container.
 
@@ -46,6 +49,7 @@ builder.Services.AddMassTransit(config =>
 });
 
 var app = builder.Build();
+app.UseSerilogRequestLogging();
 
 // Migration 
 app.MigrateDatabase<OrderContext>((context, services) =>

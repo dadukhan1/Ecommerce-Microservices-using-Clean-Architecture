@@ -5,16 +5,21 @@ using Discount.Application.Mappers;
 using Discount.Core.Repositories;
 using Grpc.Core;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Discount.Application.Handlers
 {
     public class UpdateDiscountCommandHandler : IRequestHandler<UpdateDiscountCommand, CouponDto>
     {
         private readonly IDiscountRepository _discountRepository;
+        private readonly ILogger<UpdateDiscountCommandHandler> _logger;
 
-        public UpdateDiscountCommandHandler(IDiscountRepository discountRepository)
+        public UpdateDiscountCommandHandler(
+            IDiscountRepository discountRepository,
+            ILogger<UpdateDiscountCommandHandler> logger)
         {
             _discountRepository = discountRepository;
+            _logger = logger;
         }
         public async Task<CouponDto> Handle(UpdateDiscountCommand request, CancellationToken cancellationToken)
         {
@@ -36,8 +41,10 @@ namespace Discount.Application.Handlers
             var created = await _discountRepository.UpdateDiscount(coupon);
             if (!created)
             {
+                _logger.LogError("Failed to update discount");
                 throw new RpcException(new Status(StatusCode.Internal, $"Could not create discount for product : {request.ProductName}"));
             }
+            _logger.LogInformation("Updated discount");
             // Return DTO
             return coupon.ToDto();
         }

@@ -27,6 +27,7 @@ namespace Basket.Application.Handlers
             var basketResponse = await _mediator.Send(new GetBasketByUserNameQuery(basketDto.UserName), cancellationToken);
             if(basketResponse is null || !basketResponse.Items.Any())
             {
+                _logger.LogWarning("Cannot complete checkout because the basket is missing or empty");
                 throw new InvalidOperationException("Basket not found or empty.");
             }
             var basket = basketResponse.ToEntity();

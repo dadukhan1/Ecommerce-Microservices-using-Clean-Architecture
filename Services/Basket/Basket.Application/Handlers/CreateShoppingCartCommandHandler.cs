@@ -4,6 +4,7 @@ using Basket.Application.Mappers;
 using Basket.Application.Responses;
 using Basket.Core.Repositories;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Basket.Application.Handlers
 {
@@ -11,11 +12,16 @@ namespace Basket.Application.Handlers
     {
         private readonly IBasketRepository _basketRepsitory;
         private readonly DiscountGrpcService _discountGrpcService;
+        private readonly ILogger<CreateShoppingCartCommandHandler> _logger;
 
-        public CreateShoppingCartCommandHandler(IBasketRepository IBasketRepository, DiscountGrpcService discountGrpcService)
+        public CreateShoppingCartCommandHandler(
+            IBasketRepository IBasketRepository,
+            DiscountGrpcService discountGrpcService,
+            ILogger<CreateShoppingCartCommandHandler> logger)
         {
             _basketRepsitory = IBasketRepository;
             _discountGrpcService = discountGrpcService;
+            _logger = logger;
         }
         public async Task<ShoppingCartResponse> Handle(CreateShoppingCartCommand request, CancellationToken cancellationToken)
         {
@@ -30,7 +36,8 @@ namespace Basket.Application.Handlers
             // Save to redis
             var updatedCart = await _basketRepsitory.UpsertBasket(shoppingCartEntity);
             // Convert back to response
-            return updatedCart.ToShoppingCartResponse();    
+            _logger.LogInformation("Saved basket with {ItemCount} items", updatedCart.Items.Count);
+            return updatedCart.ToShoppingCartResponse();
         }
     }
 }
