@@ -36,11 +36,12 @@ namespace Identity.Controllers
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);
-            _logger.LogInformation($"User {dto.Email} registeration attempted.");
             if (!result.Succeeded)
             {
+                _logger.LogWarning("User registration failed");
                 return BadRequest(result.Errors);
             }
+            _logger.LogInformation("User registration succeeded");
             return Ok(new { message = "Registeration successful." });
         }
 
@@ -49,9 +50,12 @@ namespace Identity.Controllers
         {
             var user = await _userManager.FindByEmailAsync(dto.Email);
             if (user == null || !await _userManager.CheckPasswordAsync(user, dto.Password))
+            {
+                _logger.LogWarning("User login failed");
                 return Unauthorized();
+            }
             var token = GenerateToken(user);
-            _logger.LogInformation($"User {dto.Email} login successfully.");
+            _logger.LogInformation("User login succeeded");
             return Ok(new { token });
         }
 
@@ -73,8 +77,6 @@ namespace Identity.Controllers
                 claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(Convert.ToDouble(_config["Jwt:DurationInMinutes"])),
                 signingCredentials: creds);
-            _logger.LogInformation($"JWT Token generated for user {user.Email}");
-
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
     }

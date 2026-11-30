@@ -1,12 +1,15 @@
 using Catalog.Infrastructure.Settings;
+using Common.Logging;
 using Discount.API.Services;
 using Discount.Application.Handlers;
 using Discount.Core.Repositories;
 using Discount.Infrastructure.Repositories;
 using Discount.Infrastructure.Settings;
+using Serilog;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 // Add services to the container.
 
@@ -25,6 +28,7 @@ builder.Services.Configure<DatabaseSettings>(
     );
 
 var app = builder.Build();
+app.UseSerilogRequestLogging();
 
 // Migrate the database
 app.MigrateDatabase();

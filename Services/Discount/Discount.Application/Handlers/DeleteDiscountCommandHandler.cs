@@ -2,16 +2,21 @@
 using Discount.Application.Extensions;
 using Discount.Core.Repositories;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Discount.Application.Handlers
 {
     public class DeleteDiscountCommandHandler : IRequestHandler<DeleteDiscountCommand, bool>
     {
         private readonly IDiscountRepository _discountRepository;
+        private readonly ILogger<DeleteDiscountCommandHandler> _logger;
 
-        public DeleteDiscountCommandHandler(IDiscountRepository discountRepository)
+        public DeleteDiscountCommandHandler(
+            IDiscountRepository discountRepository,
+            ILogger<DeleteDiscountCommandHandler> logger)
         {
             _discountRepository = discountRepository;
+            _logger = logger;
         }
         public async Task<bool> Handle(DeleteDiscountCommand request, CancellationToken cancellationToken)
         {
@@ -26,6 +31,14 @@ namespace Discount.Application.Handlers
             }
 
             var deleted = await _discountRepository.DeleteDiscount(request.ProductName);
+            if (deleted)
+            {
+                _logger.LogInformation("Deleted discount");
+            }
+            else
+            {
+                _logger.LogWarning("No discount found to delete");
+            }
             return deleted;
         }
     }

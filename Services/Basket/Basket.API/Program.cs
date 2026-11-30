@@ -5,11 +5,14 @@ using Basket.Application.Settings;
 using Basket.Core.Repositories;
 using Basket.Grpc.Protos;
 using Basket.Infrastructure.Repositories;
+using Common.Logging;
 using MassTransit;
 using Microsoft.Extensions.Options;
+using Serilog;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 // Add services to the container.
 
@@ -72,6 +75,7 @@ builder.Services.AddMassTransit(config =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseSerilogRequestLogging();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
