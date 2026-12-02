@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/ApiGateway/">
+    <Project Path="ApiGateway/ApiGateway/ApiGateway.csproj" Id="66640450-5257-4a8e-b3a7-e741517c6b0e" />
+  </Folder>
+  <Folder Name="/Aspire/">
+    <Project Path="Aspire/Ecommerce.AppHost/Ecommerce.AppHost.csproj" Id="c1ccfdce-c04f-408c-98a9-2723b1bfa45e" />
+    <Project Path="Aspire/Ecommerce.ServiceDefaults/Ecommerce.ServiceDefaults.csproj" Id="b2360e2c-78e8-4ea2-b17f-008bc228ead2" />
+  </Folder>
   <Folder Name="/Infrastructure/">
     <Project Path="Infrastructure/Common.Logging/Common.Logging.csproj" Id="3814442b-20b3-4e57-9c5c-4052769586ed" />
     <Project Path="Infrastructure/EventBus.Messages/EventBus.Messages.csproj" Id="85bc41ac-444f-4c47-8506-46e0972e9bb6" />
