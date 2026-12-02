@@ -9,7 +9,8 @@
         "discount.api": "StartDebugging",
         "ordering.api": "StartDebugging",
         "payment": "StartDebugging",
-        "identity": "StartDebugging"
+        "identity": "StartDebugging",
+        "apigateway": "StartDebugging"
       }
     }
   }
