@@ -10,7 +10,7 @@ using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog(Logging.ConfigureLogger);
-
+ 
 // Add services to the container.
 
 // Mediatr

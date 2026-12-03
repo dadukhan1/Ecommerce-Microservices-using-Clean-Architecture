@@ -73,6 +73,8 @@ namespace Discount.Infrastructure.Settings
                     retry--;
                     if (retry == 0)
                         throw;
+
+                    Thread.Sleep(1000);
                 }
             }
         }

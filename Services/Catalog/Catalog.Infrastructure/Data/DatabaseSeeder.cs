@@ -17,7 +17,7 @@ namespace Catalog.Infrastructure.Data
             var products = db.GetCollection<Product>(settings.ProductCollectionName);
             var types = db.GetCollection<ProductType>(settings.TypeCollectionName);
 
-            var SeedBasePath = Path.Combine("Data", "SeedData");
+            var SeedBasePath = Path.Combine(AppContext.BaseDirectory, "Data", "SeedData");
 
             // Seed brands
             List<ProductBrand> brandList = new();
