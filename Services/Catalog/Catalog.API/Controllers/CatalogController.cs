@@ -107,7 +107,7 @@ namespace Catalog.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("/brand/{brand}", Name = "getProductsByBrandName")]
+        [HttpGet("brand/{brandName}", Name = "getProductsByBrandName")]
         public async Task<ActionResult<IEnumerable<ProductDto>>> GetProductsByBrandName(string brandName)
         {
             _logger.LogInformation("Fetching products for brand {BrandName}", brandName);
