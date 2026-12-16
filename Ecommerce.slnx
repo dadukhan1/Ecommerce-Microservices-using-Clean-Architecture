@@ -1,10 +1,45 @@
 <Solution>
+  <Folder Name="/ApiGateway/">
+    <Project Path="ApiGateway/ApiGateway/ApiGateway.csproj" Id="66640450-5257-4a8e-b3a7-e741517c6b0e" />
+  </Folder>
+  <Folder Name="/Aspire/">
+    <Project Path="Aspire/Ecommerce.AppHost/Ecommerce.AppHost.csproj" Id="c1ccfdce-c04f-408c-98a9-2723b1bfa45e" />
+    <Project Path="Aspire/Ecommerce.ServiceDefaults/Ecommerce.ServiceDefaults.csproj" Id="b2360e2c-78e8-4ea2-b17f-008bc228ead2" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/Common.Logging/Common.Logging.csproj" Id="3814442b-20b3-4e57-9c5c-4052769586ed" />
+    <Project Path="Infrastructure/EventBus.Messages/EventBus.Messages.csproj" Id="85bc41ac-444f-4c47-8506-46e0972e9bb6" />
+  </Folder>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/Basket/">
+    <Project Path="Services/Basket/Basket.API/Basket.API.csproj" Id="6c8d46f1-c3c1-4a6c-bf4b-680c06924aff" />
+    <Project Path="Services/Basket/Basket.Application/Basket.Application.csproj" Id="497f0060-cf12-4b1c-889b-8b5140dfb209" />
+    <Project Path="Services/Basket/Basket.Core/Basket.Core.csproj" Id="0c0e82c8-260b-42f8-beed-13f4944301e2" />
+    <Project Path="Services/Basket/Basket.Infrastructure/Basket.Infrastructure.csproj" Id="49ed1ccc-9a04-4f41-9842-e2705915e6c2" />
+  </Folder>
   <Folder Name="/Services/Catalog/">
     <Project Path="Services/Catalog/Catalog.API/Catalog.API.csproj" />
     <Project Path="Services/Catalog/Catalog.Application/Catalog.Application.csproj" />
     <Project Path="Services/Catalog/Catalog.Core/Catalog.Core.csproj" />
     <Project Path="Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/Discount/">
+    <Project Path="Services/Discount/Discount.API/Discount.API.csproj" Id="5f5b0e4f-c2a9-4353-b41b-499fa981b7cb" />
+    <Project Path="Services/Discount/Discount.Application/Discount.Application.csproj" Id="d618f93a-3790-45be-b269-063caf1b4515" />
+    <Project Path="Services/Discount/Discount.Core/Discount.Core.csproj" Id="2877c191-ac58-4b13-9252-72870bb39ad3" />
+    <Project Path="Services/Discount/Discount.Infrastructure/Discount.Infrastructure.csproj" Id="7c9ee4c6-4a4b-403f-b7f3-f59b84f96d10" />
+  </Folder>
+  <Folder Name="/Services/Identity/">
+    <Project Path="Services/Identity/Identity/Identity.csproj" Id="4d36aec6-73dc-420a-9390-bb4097e369f3" />
+  </Folder>
+  <Folder Name="/Services/Ordering/">
+    <Project Path="Services/Ordering/Ordering.API/Ordering.API.csproj" Id="ec13a7b0-6297-4be3-8e37-ebc1048cd662" />
+    <Project Path="Services/Ordering/Ordering.Application/Ordering.Application.csproj" Id="f49e1a89-63d7-46ae-87be-3c53a702dba7" />
+    <Project Path="Services/Ordering/Ordering.Core/Ordering.Core.csproj" Id="4ac76043-57f8-4a9a-a347-e0c190b04e1e" />
+    <Project Path="Services/Ordering/Ordering.Infrastructure/Ordering.Infrastructure.csproj" Id="5e43fb5c-d724-4750-910d-14fc7a27a4f6" />
+  </Folder>
+  <Folder Name="/Services/Payment/">
+    <Project Path="Services/Payment/Payment/Payment.csproj" Id="dd283433-3e5d-45fc-977a-d4e13abfe339" />
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
