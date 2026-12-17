@@ -40,7 +40,7 @@ namespace Basket.API.Controllers
         public async Task<IActionResult> DeleteBasket(string userName)
         {
             var cmd = new DeleteBasketByUserNameCommand(userName);
-            await _mediator.Send(userName);
+            await _mediator.Send(cmd);
             return Ok();
         } 
     }
