@@ -1,0 +1,18 @@
+<div class="order-summary">
+  <h3 class="summary-title">Order Summary</h3>
+  <div class="summary-rows">
+    <div class="summary-row">
+      <span>Items ({{ basketService.itemCount() }})</span>
+      <span>{{ subtotal() | currency }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Shipping</span>
+      <span>{{ shipping() | currency }}</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-row summary-total">
+      <span>Total</span>
+      <span>{{ total() | currency }}</span>
+    </div>
+  </div>
+</div>

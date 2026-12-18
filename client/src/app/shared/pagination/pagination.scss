@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.pagination-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.pagination-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.38rem;
+  background: #ffffff;
+  border: 1px solid #e7e8f0;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px -10px rgba(20, 19, 42, 0.06);
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #4b486b;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &--nav {
+    background: #f4f5f7;
+    color: #14132a;
+  }
+
+  &:hover:not(:disabled):not(.active) {
+    background: #f2efff;
+    color: #6d4aff;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, #6d4aff 0%, #5535ee 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(109, 74, 255, 0.38);
+  }
+
+  &:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+}

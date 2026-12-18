@@ -1,0 +1,14 @@
+<main class="status-page status-page--locked">
+  <section class="status-card" aria-labelledby="unauth-title">
+    <p class="code">
+      <span class="code-dot" aria-hidden="true"></span>
+      401
+    </p>
+    <h1 id="unauth-title">Sign in required</h1>
+    <p class="copy">This page is only available to signed-in shoppers. Use Login in the header, or keep browsing the catalog.</p>
+    <div class="actions">
+      <a routerLink="/store" class="btn-primary">Browse store</a>
+      <button type="button" class="btn-ghost" (click)="goBack()">Go back</button>
+    </div>
+  </section>
+</main>

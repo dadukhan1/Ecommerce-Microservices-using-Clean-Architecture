@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+$mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+$surface: #ffffff;
+$border: #e7e8f0;
+$ink: #14132a;
+$ink-muted: #646182;
+$ink-soft: #4b486b;
+$accent: #6d4aff;
+$accent-dark: #5b3df5;
+$dark-btn: #16152d;
+
+.order-summary {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 15px;
+  padding: 1.35rem;
+  font-family: $font-sans;
+  box-shadow: 0 6px 20px -10px rgba($ink, 0.06);
+}
+
+.summary-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: $ink;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $accent;
+    box-shadow: 0 0 0 3px rgba($accent, 0.16);
+  }
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: $ink-muted;
+
+  span:last-child {
+    font-family: $mono;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: $ink-soft;
+  }
+}
+
+.summary-divider {
+  border-top: 1px dashed #d5d7e5;
+  margin: 0.45rem 0;
+}
+
+.summary-total {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: $ink;
+
+  span:last-child {
+    font-family: $mono;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $accent-dark;
+  }
+}
+
+.checkout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin-top: 1.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: $dark-btn;
+  color: #ffffff;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.16s ease;
+
+  &:hover {
+    background: $accent;
+  }
+}

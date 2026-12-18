@@ -1,0 +1,117 @@
+<section class="basket-page">
+  <div class="basket-shell">
+    <header class="basket-header">
+      <div>
+        <h1 class="basket-title">Your <span class="title-script">Basket</span></h1>
+        <p class="basket-subtitle">Review items, adjust quantities, and proceed to checkout.</p>
+      </div>
+      <span class="basket-pill">
+        <span class="pill-dot"></span>
+        {{ basketService.basket()?.items?.length ?? 0 }} ITEMS
+      </span>
+    </header>
+
+    @if (basketService.basket(); as basket) {
+      @if (basket.items.length === 0) {
+        <div class="empty-state">
+          <p>There are no items in your basket! Please add items from the store.</p>
+          <a routerLink="/store" class="btn-primary-action">Browse Store</a>
+        </div>
+      } @else {
+        <div class="basket-layout">
+          <div class="basket-card table-card">
+            <div class="table-responsive">
+              <table class="basket-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Total</th>
+                    <th scope="col" class="col-center">Remove</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of basket.items; track item.productId) {
+                    <tr>
+                      <td data-label="Product" class="cell-product">
+                        <div class="product-cell">
+                          <img
+                            [src]="item.imageFile"
+                            [alt]="item.productName"
+                            class="product-thumb"
+                          />
+                          <a [routerLink]="['/store', item.productId]" class="product-link">
+                            {{ item.productName }}
+                          </a>
+                        </div>
+                      </td>
+                      <td data-label="Price" class="mono-cell">
+                        <strong>{{ item.price | currency }}</strong>
+                      </td>
+                      <td data-label="Quantity">
+                        <div class="qty-control">
+                          <button
+                            type="button"
+                            class="qty-btn"
+                            aria-label="Decrease quantity"
+                            (click)="decrementItem(item)"
+                          >
+                            −
+                          </button>
+                          <span class="qty-value">{{ item.quantity }}</span>
+                          <button
+                            type="button"
+                            class="qty-btn"
+                            aria-label="Increase quantity"
+                            (click)="incrementItem(item)"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </td>
+                      <td data-label="Total" class="mono-cell">
+                        <strong>{{ item.price * item.quantity | currency }}</strong>
+                      </td>
+                      <td data-label="Remove" class="col-center cell-remove">
+                        <button
+                          type="button"
+                          class="btn-remove"
+                          aria-label="Remove item"
+                          (click)="removeBasketItem(item)"
+                        >
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="summary-rail">
+            <div class="basket-card summary-card">
+              <div class="card-head">
+                <div class="head-left">
+                  <span class="squircle squircle--violet"></span>
+                  <h2 class="card-title">Order Summary</h2>
+                </div>
+                <span class="mini-chip mini-chip--violet">LIVE</span>
+              </div>
+
+              <app-order-summary />
+
+              <a routerLink="/basket/checkout" class="btn-checkout">Proceed to Checkout</a>
+            </div>
+          </aside>
+        </div>
+      }
+    } @else {
+      <div class="empty-state">
+        <p>There are no items in your basket! Please add!</p>
+        <a routerLink="/store" class="btn-primary-action">Go to Store</a>
+      </div>
+    }
+  </div>
+</section>

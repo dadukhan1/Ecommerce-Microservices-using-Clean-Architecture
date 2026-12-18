@@ -1,0 +1,41 @@
+<main class="status-page status-page--down">
+  <section class="status-card" aria-labelledby="server-error-title">
+    <p class="code">
+      <span class="code-dot" aria-hidden="true"></span>
+      500
+    </p>
+    <h1 id="server-error-title">Something went wrong</h1>
+    <p class="copy">The store couldn’t finish that request. Your cart is unchanged. Try again, or come back to the catalog.</p>
+
+    @if (details()) {
+      <div class="detail-block">
+        <button
+          type="button"
+          class="detail-toggle"
+          [attr.aria-expanded]="showDetails()"
+          (click)="toggleDetails()"
+        >
+          <span>Technical details</span>
+          <span aria-hidden="true">{{ showDetails() ? 'Hide' : 'Show' }}</span>
+        </button>
+
+        @if (showDetails()) {
+          <pre class="detail-body">{{ details() }}</pre>
+          <button
+            type="button"
+            class="copy-btn"
+            [class.is-copied]="copied()"
+            (click)="copyDetails()"
+          >
+            {{ copied() ? 'Copied' : 'Copy' }}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="actions">
+      <button type="button" class="btn-primary" (click)="retry()">Try again</button>
+      <a routerLink="/store" class="btn-ghost">Browse store</a>
+    </div>
+  </section>
+</main>
