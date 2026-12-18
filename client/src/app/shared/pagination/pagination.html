@@ -1,0 +1,67 @@
+@if (totalPages > 0) {
+  <nav class="pagination-wrap" aria-label="Product pagination">
+    <div class="pagination-bar">
+      <button
+        type="button"
+        class="page-btn page-btn--nav"
+        (click)="changePage(1)"
+        [disabled]="currentPage <= 1"
+        aria-label="First page"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="11 17 6 12 11 7"></polyline>
+          <polyline points="18 17 13 12 18 7"></polyline>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="page-btn page-btn--nav"
+        (click)="changePage(currentPage - 1)"
+        [disabled]="currentPage <= 1"
+        aria-label="Previous page"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      @for (page of pages; track page) {
+        <button
+          type="button"
+          class="page-btn"
+          (click)="changePage(page)"
+          [class.active]="page === currentPage"
+          [attr.aria-current]="page === currentPage ? 'page' : null"
+        >
+          {{ page }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="page-btn page-btn--nav"
+        (click)="changePage(currentPage + 1)"
+        [disabled]="currentPage >= totalPages"
+        aria-label="Next page"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="page-btn page-btn--nav"
+        (click)="changePage(totalPages)"
+        [disabled]="currentPage >= totalPages"
+        aria-label="Last page"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="13 17 18 12 13 7"></polyline>
+          <polyline points="6 17 11 12 6 7"></polyline>
+        </svg>
+      </button>
+    </div>
+  </nav>
+}

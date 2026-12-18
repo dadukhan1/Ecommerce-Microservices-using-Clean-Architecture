@@ -1,0 +1,14 @@
+<main class="status-page status-page--missing">
+  <section class="status-card" aria-labelledby="not-found-title">
+    <p class="code">
+      <span class="code-dot" aria-hidden="true"></span>
+      404
+    </p>
+    <h1 id="not-found-title">Page not found</h1>
+    <p class="copy">That link doesn’t match a page in the store. It may have been moved or removed.</p>
+    <div class="actions">
+      <a routerLink="/store" class="btn-primary">Browse store</a>
+      <button type="button" class="btn-ghost" (click)="goBack()">Go back</button>
+    </div>
+  </section>
+</main>

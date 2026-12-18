@@ -1,0 +1,201 @@
+<div class="home-page">
+  <div class="home-shell">
+    <!-- Hero -->
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          New Season 2026
+        </span>
+
+        <h1 class="hero-title">
+          Gear built for <span class="hero-script">peak performance</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Explore authentic athletic footwear, rackets, footballs, and training essentials from trusted global brands.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/store" class="btn-primary-pill">
+            <span>Shop Store</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a routerLink="/store" class="btn-outline-pill">Browse Catalog</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>{{ totalProducts }}</strong>
+            <span>Products</span>
+          </div>
+          <div class="stat">
+            <strong>{{ brands.length }}</strong>
+            <span>Top Brands</span>
+          </div>
+          <div class="stat">
+            <strong>{{ categories.length }}</strong>
+            <span>Categories</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img [src]="heroImage" alt="Featured athletic footwear" class="hero-img" />
+        <span class="hero-badge">Featured Drop · 2026</span>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2>Shop by Category</h2>
+        <a routerLink="/store" class="section-link">View all →</a>
+      </div>
+
+      <div class="cat-grid">
+        @for (cat of categories; track cat.id) {
+          <a routerLink="/store" [queryParams]="{ typeId: cat.id }" class="cat-card">
+            <div class="cat-media">
+              <img [src]="cat.image" [alt]="cat.name" loading="lazy" (error)="onImgError($event, cat.fallbackImage)" />
+            </div>
+            <div class="cat-body">
+              <div class="cat-info">
+                <strong>{{ cat.name }}</strong>
+                <span>{{ cat.count > 0 ? cat.count + ' products' : 'Explore collection' }}</span>
+              </div>
+              <span class="cat-count">Shop →</span>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Featured Brands -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2>Featured Brands</h2>
+        <a routerLink="/store" class="section-link">All brands →</a>
+      </div>
+
+      <div class="brands-grid">
+        @for (brand of brands; track brand.id) {
+          <a routerLink="/store" [queryParams]="{ brandId: brand.id }" class="brand-card">
+            <div class="brand-media">
+              <img [src]="brand.image" [alt]="brand.name" loading="lazy" (error)="onImgError($event, brand.fallbackImage)" />
+            </div>
+            <div class="brand-body">
+              <strong class="brand-name">{{ brand.name }}</strong>
+              @if (brand.topProductName) {
+                <span class="brand-top">{{ brand.topProductName }}</span>
+              }
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Featured Gear -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2>Featured Gear</h2>
+        <a routerLink="/store" class="section-link">Explore store →</a>
+      </div>
+
+      <div class="featured-grid">
+        @for (item of featuredProducts; track item.id) {
+          <a [routerLink]="['/store', item.id]" class="featured-card">
+            <div class="featured-media">
+              <img
+                [src]="getProductImage(item)"
+                [alt]="item.name"
+                loading="lazy"
+                (error)="onImgError($event, getFallbackForType(item.productType))"
+              />
+            </div>
+            <div class="featured-body">
+              <span class="featured-brand">{{ item.productBrand }}</span>
+              <strong class="featured-name">{{ item.name }}</strong>
+              <div class="featured-foot">
+                <span class="featured-price">{{ item.price }}</span>
+                <span class="featured-cta">Shop →</span>
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="trust-section" aria-label="Store guarantees">
+      <div class="trust-heading">
+        <div>
+          <span class="trust-kicker">STORE GUARANTEES</span>
+          <h2>Shop with confidence</h2>
+        </div>
+        <p>Every order is backed by brand authenticity, quick dispatch, and simple returns.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <span class="squircle squircle--blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </span>
+          <div class="trust-copy">
+            <strong>100% Authentic</strong>
+            <span>Verified gear from official brands</span>
+          </div>
+          <span class="trust-tag trust-tag--blue">Verified</span>
+        </div>
+
+        <div class="trust-card">
+          <span class="squircle squircle--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div class="trust-copy">
+            <strong>Fast Dispatch</strong>
+            <span>Orders ship within 24 hours</span>
+          </div>
+          <span class="trust-tag trust-tag--amber">24h</span>
+        </div>
+
+        <div class="trust-card">
+          <span class="squircle squircle--violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </span>
+          <div class="trust-copy">
+            <strong>Easy Returns</strong>
+            <span>Hassle-free 30-day return policy</span>
+          </div>
+          <span class="trust-tag trust-tag--violet">30 Days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-banner">
+      <div>
+        <h2>Ready to upgrade your kit?</h2>
+        <p>Browse the complete catalog and filter by brand, category, or price.</p>
+      </div>
+      <a routerLink="/store" class="cta-light-pill">
+        <span>Explore Catalog</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </section>
+  </div>
+</div>

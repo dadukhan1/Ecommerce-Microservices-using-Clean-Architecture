@@ -1,0 +1,216 @@
+<header class="navbar-shell">
+  <div class="navbar-container">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand__fallback">
+        <span class="brand__badge" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </span>
+        <span class="brand__name">myview</span>
+      </span>
+      <span class="brand__tag">store</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a
+        class="nav-link"
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="is-active"
+        (click)="closeMenu()"
+      >
+        Home
+      </a>
+      <a class="nav-link" routerLink="/store" routerLinkActive="is-active" (click)="closeMenu()">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Store</span>
+      </a>
+    </nav>
+
+    <div class="navbar-actions">
+      <a
+        routerLink="/basket"
+        class="cart-btn"
+        aria-label="Shopping Cart"
+        title="Shopping Cart"
+        (click)="closeMenu()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        @if (basketService.itemCount() > 0) {
+          <span class="cart-badge">{{ basketService.itemCount() }}</span>
+        }
+      </a>
+
+      <!-- Desktop Auth Controls -->
+      <div class="auth-group desktop-only">
+        @if (accountService.isAuthenticated()) {
+          <span class="auth-user">{{ accountService.userName() }}</span>
+          <button type="button" class="auth-btn auth-btn--ghost" (click)="logout()">
+            <span>Logout</span>
+          </button>
+        } @else {
+          <button type="button" class="auth-btn auth-btn--ghost" routerLink="/account/login">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Login</span>
+          </button>
+
+          <button type="button" class="auth-btn auth-btn--primary" routerLink="/account/register">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span>Sign Up</span>
+          </button>
+        }
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="menu-toggle"
+        [class.is-open]="isMenuOpen"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-label="Toggle Menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  @if (isMenuOpen) {
+    <div class="mobile-backdrop" (click)="closeMenu()"></div>
+    <div class="mobile-menu">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a
+          class="mobile-link"
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="is-active"
+          (click)="closeMenu()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <a
+          class="mobile-link"
+          routerLink="/store"
+          routerLinkActive="is-active"
+          (click)="closeMenu()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Store</span>
+        </a>
+      </nav>
+
+      <div class="mobile-auth">
+        @if (accountService.isAuthenticated()) {
+          <span class="mobile-user">{{ accountService.userName() }}</span>
+          <button type="button" class="auth-btn auth-btn--ghost mobile-btn" (click)="logout()">
+            Logout
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="auth-btn auth-btn--ghost mobile-btn"
+            routerLink="/account/login"
+            (click)="closeMenu()"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            class="auth-btn auth-btn--primary mobile-btn"
+            routerLink="/account/register"
+            (click)="closeMenu()"
+          >
+            Sign Up
+          </button>
+        }
+      </div>
+    </div>
+  }
+</header>

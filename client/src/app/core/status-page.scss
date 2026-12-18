@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+$mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+$ink: #14132a;
+$muted: #646182;
+$line: #e7e8f0;
+$violet: #6d4aff;
+
+:host {
+  display: block;
+}
+
+.status-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+  background: #f8f9fb;
+  color: $ink;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.status-card {
+  width: min(100%, 440px);
+  padding: 2.25rem 2rem 2rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid $line;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px -12px rgba(20, 19, 42, 0.08);
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.15rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 74, 255, 0.14);
+  background: #f8f7ff;
+  color: $violet;
+  font-family: $mono;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.code-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $violet;
+  box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.16);
+}
+
+.status-card h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.copy {
+  margin: 0.7rem 0 0;
+  color: $muted;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.btn-primary,
+.btn-ghost {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-primary {
+  border: 0;
+  background: #16152d;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -4px rgba(22, 21, 45, 0.3);
+
+  &:hover {
+    background: $violet;
+  }
+}
+
+.btn-ghost {
+  border: 1px solid rgba(20, 19, 42, 0.12);
+  background: #ffffff;
+  color: #4b486b;
+
+  &:hover {
+    border-color: $violet;
+    color: $violet;
+  }
+}
+
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+.detail-toggle:focus-visible {
+  outline: 2px solid $violet;
+  outline-offset: 2px;
+}
+
+.detail-block {
+  margin-top: 1.35rem;
+  text-align: left;
+  border-top: 1px solid #f0eff7;
+  padding-top: 0.9rem;
+}
+
+.detail-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #555273;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $violet;
+  }
+}
+
+.detail-body {
+  margin: 0.75rem 0 0;
+  max-height: 140px;
+  overflow: auto;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: #fafbfd;
+  border: 1px solid #eceef4;
+  color: #3f3d5c;
+  font-family: $mono;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  margin-top: 0.65rem;
+  height: 32px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #e5e6ef;
+  background: #ffffff;
+  color: $ink;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $violet;
+    color: $violet;
+  }
+
+  &.is-copied {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+}
+
+.status-page--locked {
+  .code {
+    background: #fffbeb;
+    border-color: rgba(217, 119, 6, 0.2);
+    color: #b45309;
+  }
+
+  .code-dot {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+  }
+}
+
+.status-page--down {
+  .code {
+    background: #fff1f2;
+    border-color: rgba(225, 29, 72, 0.16);
+    color: #be123c;
+  }
+
+  .code-dot {
+    background: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+  }
+}
+
+@media (max-width: 600px) {
+  .status-page {
+    align-items: flex-start;
+    padding: 1.5rem 0.9rem 2.5rem;
+  }
+
+  .status-card {
+    padding: 1.75rem 1.15rem 1.35rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    width: 100%;
+  }
+}

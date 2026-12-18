@@ -1,0 +1,216 @@
+<div class="store-page">
+  <div class="store-shell">
+    <header class="store-header">
+      <div class="header-copy">
+        <h1 class="store-title">Store <span class="title-script">catalog</span></h1>
+        <p class="store-subtitle">Browse gear by brand, category, or search.</p>
+      </div>
+      <div class="header-actions">
+        <button
+          type="button"
+          class="mobile-filter-toggle"
+          [attr.aria-expanded]="mobileFiltersOpen()"
+          (click)="toggleMobileFilters()"
+        >
+          Filters
+        </button>
+        <span class="catalog-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          {{ totalCount }} items
+        </span>
+      </div>
+    </header>
+
+    <div class="store-layout">
+      <!-- Sidebar Filters -->
+      <aside
+        class="filters-rail"
+        [class.is-open]="mobileFiltersOpen()"
+        aria-label="Product filters"
+      >
+        @if (products) {
+          <div class="filter-card">
+            <div class="card-head">
+              <div class="head-left">
+                <span class="squircle squircle--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                  </svg>
+                </span>
+                <h2 class="card-title">Sort</h2>
+              </div>
+              <span class="mini-chip mini-chip--amber">order</span>
+            </div>
+
+            <div class="select-wrap">
+              <select
+                class="sort-select"
+                [value]="storeParams.sort"
+                (change)="onSortSelected($any($event.target).value)"
+                aria-label="Sort products"
+              >
+                <option value="">Default</option>
+                @for (sort of sortOptions; track sort.value) {
+                  <option [value]="sort.value">{{ sort.name }}</option>
+                }
+              </select>
+              <svg
+                class="select-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-card">
+            <div class="card-head">
+              <div class="head-left">
+                <span class="squircle squircle--violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    ></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                  </svg>
+                </span>
+                <h2 class="card-title">Brands</h2>
+              </div>
+              <span class="mini-chip mini-chip--violet">{{ brands.length }}</span>
+            </div>
+
+            <ul class="filter-list">
+              @for (brand of brands; track brand.id) {
+                <li
+                  class="filter-item"
+                  [class.active]="brand.id === storeParams.brandId"
+                  (click)="onBrandSelected(brand.id)"
+                >
+                  <span class="item-label">{{ brand.name }}</span>
+                  @if (brand.id === storeParams.brandId) {
+                    <span class="active-dot" aria-hidden="true"></span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="filter-card">
+            <div class="card-head">
+              <div class="head-left">
+                <span class="squircle squircle--mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </span>
+                <h2 class="card-title">Types</h2>
+              </div>
+              <span class="mini-chip mini-chip--mint">{{ types.length }}</span>
+            </div>
+
+            <ul class="filter-list">
+              @for (type of types; track type.id) {
+                <li
+                  class="filter-item"
+                  [class.active]="type.id === storeParams.typeId"
+                  (click)="onTypeSelected(type.id)"
+                >
+                  <span class="item-label">{{ type.name }}</span>
+                  @if (type.id === storeParams.typeId) {
+                    <span class="active-dot" aria-hidden="true"></span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </aside>
+
+      <!-- Main Catalog -->
+      <section class="catalog-main" aria-label="Product catalog">
+        <div class="toolbar-card">
+          <div class="results-text">
+            @if (totalCount > 0) {
+              <span>
+                Showing
+                <strong>
+                  {{ (storeParams.pageNumber - 1) * storeParams.pageSize + 1 }}–{{
+                    storeParams.pageNumber * storeParams.pageSize > totalCount
+                      ? totalCount
+                      : storeParams.pageNumber * storeParams.pageSize
+                  }}
+                </strong>
+                of <strong>{{ totalCount }}</strong> results
+              </span>
+            } @else {
+              <span>There are <strong>0</strong> results for this filter</span>
+            }
+          </div>
+
+          <div class="search-controls">
+            <div class="search-box">
+              <svg
+                class="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                (keyup.enter)="onSearch()"
+                #search
+                class="search-input"
+                placeholder="Search products..."
+                type="text"
+                aria-label="Search products"
+              />
+            </div>
+
+            <div class="search-actions">
+              <button type="button" (click)="onSearch()" class="btn-search">Search</button>
+              <button type="button" (click)="onReset()" class="btn-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        @if (products.length > 0) {
+          <div class="product-grid">
+            @for (item of products; track item.id) {
+              <app-product-items [product]="item"></app-product-items>
+            }
+          </div>
+        } @else if (!isLoading) {
+          <div class="empty-state">
+            <p>No products match your current filters.</p>
+            <button type="button" (click)="onReset()" class="btn-reset">Reset filters</button>
+          </div>
+        }
+
+        <div class="pagination-wrap">
+          <app-pagination
+            [totalItems]="totalCount"
+            [itemsPerPage]="storeParams.pageSize"
+            [currentPage]="storeParams.pageNumber"
+            [maxSize]="5"
+            (pageChanged)="onPageChanged($event)"
+          >
+          </app-pagination>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<router-outlet />
