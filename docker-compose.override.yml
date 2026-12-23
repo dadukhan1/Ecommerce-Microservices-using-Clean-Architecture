@@ -171,3 +171,13 @@
         - discount
       ports:
         - "8010:8080"  
+    client:
+      container_name: client
+      build:
+        context: ./client
+        dockerfile: Dockerfile
+      restart: always
+      ports:
+        - "4200:80"
+      depends_on:
+        - apigateway
