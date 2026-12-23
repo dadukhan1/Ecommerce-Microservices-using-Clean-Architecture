@@ -65,7 +65,15 @@ export class Checkout {
 
     this.isSubmitting.set(true);
     try {
-      await this.basketService.checkoutBasket(currentBasket as IBasket);
+      const form = this.checkoutForm.getRawValue();
+      const payload = {
+        userName: currentBasket.userName,
+        totalPrice: this.total(),
+        ...form,
+        items: currentBasket.items,
+      };
+      const res = await this.basketService.checkoutBasket(payload as unknown as IBasket);
+      await this.router.navigateByUrl('/order');
     } catch {
       this.errorMessage.set('Checkout failed. Please try again.');
     } finally {

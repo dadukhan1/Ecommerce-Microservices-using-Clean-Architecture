@@ -42,6 +42,11 @@ export const routes: Routes = [
     loadChildren: () => import('./account/account.routes').then((m) => m.ACCOUNT_ROUTES),
   },
   {
+    path: 'order',
+    data: { breadcrumb: 'Orders' },
+    loadChildren: () => import('./order/order.routes').then((m) => m.ORDER_ROUTES),
+  },
+  {
     path: '**',
     component: NotFound,
     data: { breadcrumb: 'Not Found' },
